@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Health & Energy Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>AI Health Scan</h1>
+            <p>Đo chỉ số năng lượng qua camera</p>
+        </header>
+
+        <div class="camera-wrapper">
+            <video id="video" autoplay playsinline></video>
+            <div class="scan-line"></div>
+            <div class="face-target"></div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <span class="value" id="live-bpm">--</span>
+                <span class="label">Nhịp tim (BPM)</span>
+            </div>
+            <div class="metric-card">
+                <span class="value" id="live-energy">--</span>
+                <span class="label">Năng lượng (%)</span>
+            </div>
+        </div>
+
+        <div id="progress-area" style="display: none;">
+            <div class="progress-bar">
+                <div id="fill"></div>
+            </div>
+            <p>Đang phân tích huyết sắc tố: <span id="percent">0</span>%</p>
+        </div>
+
+        <button id="scan-btn">BẮT ĐẦU PHÂN TÍCH</button>
+    </div>
+
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <h3>BÁO CÁO SỨC KHỎE</h3>
+            <div class="score-circle">
+                <span id="res-score">0</span>
+                <small>Điểm</small>
+            </div>
+            <h2 id="res-status">--</h2>
+            <p id="res-advice">--</p>
+            <div class="detail-box">
+                <p>Nhịp tim trung bình: <strong id="res-bpm">--</strong></p>
+                <p>Chỉ số biến thiên: <strong id="res-hrv">--</strong></p>
+            </div>
+            <button onclick="location.reload()">ĐO LẠI</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
